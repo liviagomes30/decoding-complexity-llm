@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "Se este trabalho foi útil para sua pesquisa, por favor cite-o como abaixo."
+type: software
+title: "Empirical Analysis of Complexity and Trade-offs in Decoding Strategies for Language Models"
+abstract: >
+  Implementação e validação empírica de MinPLogitsWarperLinear, uma variante O(|V|)
+  do filtro Min-p (Nguyen et al., ICLR 2025), comparada contra Greedy Decoding,
+  Nucleus Sampling e a implementação O(|V| log |V|) do PR #30639 do HuggingFace
+  Transformers (transformers==4.44.2), que reproduz o algoritmo publicado por
+  Nguyen et al. em sua forma canônica. Experimentos realizados sobre o GPT-2
+  (124M parâmetros). O trabalho inclui análise estatística completa com
+  Kruskal-Wallis, Mann-Whitney, bootstrap BCa e Spearman.
+authors:
+  - family-names: "Souza"
+    given-names: "Lívia Gomes de"
+    email: "livia.g.souza@unesp.br"
+    affiliation: "Universidade Estadual Paulista (Unesp)"
+institution:
+  name: "Universidade Estadual Paulista (Unesp)"
+  city: "São Paulo"
+  country: "BR"
+date-released: "2026-01-01"
+version: "1.0.0"
+url: "https://github.com/liviagomes30/decoding-complexity-llm"
+repository-code: "https://github.com/liviagomes30/decoding-complexity-llm"
+license: MIT
+keywords:
+  - language models
+  - decoding strategies
+  - min-p sampling
+  - nucleus sampling
+  - algorithmic complexity
+  - empirical analysis
+  - GPT-2
+  - natural language processing
+references:
+  - type: conference-paper
+    title: "Turning up the heat: Min-p sampling for creative and coherent LLM outputs"
+    authors:
+      - family-names: "Nguyen"
+        given-names: "M."
+    year: 2025
+    conference:
+      name: "International Conference on Learning Representations (ICLR 2025)"
+    url: "https://arxiv.org/abs/2407.01082"
+  - type: conference-paper
+    title: "The curious case of neural text degeneration"
+    authors:
+      - family-names: "Holtzman"
+        given-names: "A."
+      - family-names: "Buys"
+        given-names: "J."
+      - family-names: "Du"
+        given-names: "L."
+      - family-names: "Forbes"
+        given-names: "M."
+      - family-names: "Choi"
+        given-names: "Y."
+    year: 2020
+    conference:
+      name: "International Conference on Learning Representations (ICLR 2020)"
+    url: "https://arxiv.org/abs/1904.09751"

@@ -1,0 +1,74 @@
+{
+  "_comment": "Resultados estatísticos reportados em Souza (2026). Gerados por notebooks/02_analise_estatistica.ipynb a partir de data/resultados_decodificacao_v4.csv.",
+  "metadata": {
+    "dataset":         "data/resultados_decodificacao_v4.csv",
+    "n_total":         1550,
+    "model":           "gpt2",
+    "model_params":    "124M",
+    "vocab_size":      50257,
+    "hardware":        "CPU (Google Colaboratory)",
+    "max_new_tokens":  50,
+    "n_runs_per_config": 10,
+    "reference_temperature": 1.0,
+    "reference_min_p":       0.1,
+    "reference_nucleus_p":   0.9,
+    "bootstrap_n_resamples": 10000,
+    "rng_seed":        42
+  },
+  "tests": {
+    "kruskal_wallis_global": {
+      "description": "Kruskal-Wallis sobre os 4 algoritmos nas configurações de referência (T=1.0). Testa H0: distribuições de tempo idênticas.",
+      "H":            37.92,
+      "p_value":      2.93e-8,
+      "epsilon_squared": 0.19,
+      "effect_size_interpretation": "medium (0.08–0.26)",
+      "n_groups":     4,
+      "convention":   "Tomczak & Tomczak (2014)"
+    },
+    "wilcoxon_minp_nlogn_vs_linear": {
+      "description": "Wilcoxon signed-rank bilateral entre min_p_nlogn e min_p_linear (min_p=0.1, T=1.0, n=50 pares ordenados por prompt_idx × run). Substitui Mann-Whitney — os dados são pareados pelo mesmo prompt e run.",
+      "W":            203,
+      "p_value":      9.9e-6,
+      "effect_r":     0.625,
+      "effect_size_interpretation": "large (>0.5)",
+      "n_pairs":      50,
+      "note":         "W e r exatos são calculados ao executar notebooks/02_analise_estatistica.ipynb. Tamanho de efeito r = Z/√n_pares seguindo Rosenthal (1991). p e r da auditoria do CSV: Z≈4.42, r=Z/√50≈0.625."
+    },
+    "speedup_bootstrap": {
+      "description": "Bootstrap BCa (10000 reamostras pareadas) da razão de velocidade O(n log n) / O(n) (min_p=0.1, T=1.0).",
+      "speedup_observed":   1.084,
+      "ci_95_low":          1.046,
+      "ci_95_high":         1.118,
+      "pct_linear_faster":  0.78,
+      "method":             "bootstrap BCa (pareado por prompt_idx × run)",
+      "note":               "IC exato calculado ao executar notebooks/02_analise_estatistica.ipynb. Método alterado de percentil para BCa para uniformidade com demais ICs bootstrap."
+    },
+    "kruskal_wallis_topp_vs_time": {
+      "description": "Kruskal-Wallis entre 5 grupos de top_p (nucleus_sampling, T=1.0). Teste primário — não pressupõe monotonicidade. top_p=1.0 bypassa o TopPLogitsWarper no HuggingFace (descontinuidade de implementação).",
+      "H":            84.37,
+      "p_value":      2.06e-17,
+      "epsilon_squared": 0.34,
+      "effect_size_interpretation": "large (>0.26)",
+      "n_groups":     5,
+      "convention":   "Tomczak & Tomczak (2014)"
+    },
+    "spearman_topp_vs_time": {
+      "description": "Spearman entre parâmetro top_p e tempo de execução (nucleus_sampling, T=1.0, n=250). Complementar ao KW — a relação não é monotônica (top_p=0.7 anomalia; top_p=1.0 bypass do warper).",
+      "note": "Valores calculados ao executar notebooks/02_analise_estatistica.ipynb."
+    },
+    "spearman_minp_vs_time": {
+      "description": "Spearman entre parâmetro min_p e tempo de execução (algoritmo min_p_nlogn, T=1.0, n=250).",
+      "rho":          -0.049,
+      "ci_95_bca_low":  -0.182,
+      "ci_95_bca_high":  0.080,
+      "p_value":       0.438,
+      "significant":   false,
+      "interpretation": "IC inclui zero; nenhuma evidência de correlação entre min_p e tempo"
+    }
+  },
+  "descriptive": {
+    "greedy_bigram_repetition_rate": 0.498,
+    "stochastic_bigram_repetition_max": 0.11,
+    "note": "Taxa de repetição de bigramas do Greedy (49.8%) é ~4.5x maior que qualquer algoritmo estocástico (<11%)."
+  }
+}
